@@ -4,7 +4,7 @@ const screens = ["setup-screen","register-screen","admin-login-screen","forum-sc
 let db = null, currentUser = null, currentProfile = null, currentRole = "photographer";
 let signatureCanvas, ctx, strokes = [], drawing = false, currentStroke = [];
 const cfg = {
-  url: "https://cvebsnxtaqmjhbusdhje.supabase.co/rest/v1/",
+  url: "https://cvebsnxtaqmjhbusdhje.supabase.co",
   key: "sb_publishable_huXV7f844kiIousJffwLyA_ed7QgAtI"
 };
 function showScreen(id){ screens.forEach(x => $(x).classList.toggle("hidden",x!==id)); }
