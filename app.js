@@ -4,8 +4,8 @@ const screens = ["setup-screen","register-screen","admin-login-screen","forum-sc
 let db = null, currentUser = null, currentProfile = null, currentRole = "photographer";
 let signatureCanvas, ctx, strokes = [], drawing = false, currentStroke = [];
 const cfg = {
-  url: "ТВОЙ_PROJECT_URL",
-  key: "ТВОЙ_PUBLISHABLE_KEY"
+  url: "https://cvebsnxtaqmjhbusdhje.supabase.co/rest/v1/",
+  key: "sb_publishable_huXV7f844kiIousJffwLyA_ed7QgAtI"
 };
 function showScreen(id){ screens.forEach(x => $(x).classList.toggle("hidden",x!==id)); }
 function toast(msg){ const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000); }
