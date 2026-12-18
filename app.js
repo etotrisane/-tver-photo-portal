@@ -3,8 +3,10 @@ const $ = (id) => document.getElementById(id);
 const screens = ["setup-screen","register-screen","admin-login-screen","forum-screen","application-screen","admin-screen"];
 let db = null, currentUser = null, currentProfile = null, currentRole = "photographer";
 let signatureCanvas, ctx, strokes = [], drawing = false, currentStroke = [];
-const cfg = JSON.parse(localStorage.getItem("tver-photo-config") || "null");
-
+const cfg = {
+  url: "ТВОЙ_PROJECT_URL",
+  key: "ТВОЙ_PUBLISHABLE_KEY"
+};
 function showScreen(id){ screens.forEach(x => $(x).classList.toggle("hidden",x!==id)); }
 function toast(msg){ const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000); }
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
