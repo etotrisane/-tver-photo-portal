@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -9,10 +10,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="topbar">
     <a class="brand" href="#" aria-label="Тверь фотослужба">
-      <span class="brand-mark">◈</span><span><b>ТВЕРЬ</b><small>ФОТОСЛУЖБА ГОРОДА</small></span>
+      <span class="brand-mark">◈</span>
+      <span><b>ТВЕРЬ</b><small>ФОТОСЛУЖБА ГОРОДА</small></span>
     </a>
     <div class="top-actions">
       <span id="user-chip" class="user-chip hidden"></span>
@@ -22,92 +26,226 @@
   </header>
 
   <main class="shell">
+
     <section id="setup-screen" class="glass-card setup-card hidden">
       <div class="eyebrow">ПЕРВЫЙ ЗАПУСК</div>
       <h1>Сначала подключим фотослужбу</h1>
-      <p>Вставь URL проекта Supabase и публичный anon key. Эти данные можно найти в настройках проекта Supabase → API.</p>
+      <p>Вставь URL проекта Supabase и публичный anon key.</p>
       <label>Project URL<input id="config-url" placeholder="https://xxxxxxxx.supabase.co"></label>
       <label>Publishable / anon key<textarea id="config-key" rows="3" placeholder="Вставь публичный ключ"></textarea></label>
-      <p class="hint">Ключ должен быть именно публичным anon/publishable key — никогда не вставляй сюда service_role key.</p>
+      <p class="hint">Никогда не вставляй сюда service_role key.</p>
       <button id="save-config" class="primary-btn">Подключить</button>
     </section>
 
+    <!-- Регистрация и вход обычных пользователей -->
     <section id="register-screen" class="glass-card auth-card hidden">
       <div class="eyebrow">ГОРОДСКАЯ ФОТОСЛУЖБА</div>
       <h1>Добро пожаловать<br><span>в команду Твери</span></h1>
-      <p class="muted">Укажи имя, чтобы войти на форум и отправить заявление.</p>
+      <p class="muted">Создай аккаунт или войди в существующий.</p>
+
       <form id="register-form">
+        <h3>Регистрация</h3>
+
         <label for="display-name">Как тебя называть?</label>
         <input id="display-name" maxlength="40" autocomplete="nickname" placeholder="Например, Алексей" required>
-        <button class="primary-btn full" type="submit">Войти на фотослужбу <span>→</span></button>
+
+        <label for="register-email">Электронная почта</label>
+        <input id="register-email" type="email" autocomplete="email" placeholder="example@mail.com" required>
+
+        <label for="register-password">Пароль</label>
+        <input id="register-password" type="password" minlength="8" autocomplete="new-password" placeholder="Не менее 8 символов" required>
+
+        <button class="primary-btn full" type="submit">Создать аккаунт <span>→</span></button>
       </form>
+
+      <div class="section-heading">
+        <div><h2>Уже есть аккаунт?</h2></div>
+      </div>
+
+      <form id="user-login-form">
+        <label for="login-email">Электронная почта</label>
+        <input id="login-email" type="email" autocomplete="username" placeholder="example@mail.com" required>
+
+        <label for="login-password">Пароль</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="Твой пароль" required>
+
+        <button class="primary-btn full" type="submit">Войти в аккаунт <span>→</span></button>
+      </form>
+
       <button id="admin-login-open" class="text-btn">Вход для директора</button>
       <div class="tiny-note">Шуточный проект для друзей · Тверь</div>
     </section>
 
+    <!-- Вход директора -->
     <section id="admin-login-screen" class="glass-card auth-card hidden">
       <div class="eyebrow">СЛУЖЕБНЫЙ ДОСТУП</div>
       <h1>Панель директора</h1>
       <p class="muted">Вход по учётной записи администратора Supabase.</p>
+
       <form id="admin-login-form">
         <label>Email<input id="admin-email" type="email" autocomplete="username" required></label>
         <label>Пароль<input id="admin-password" type="password" autocomplete="current-password" required></label>
         <button class="primary-btn full" type="submit">Войти</button>
       </form>
+
       <button id="back-register" class="text-btn">← Назад</button>
     </section>
 
+    <!-- Форум пользователя -->
     <section id="forum-screen" class="hidden">
       <div class="welcome-row">
-        <div><div class="eyebrow">ФОРУМ ФОТОСЛУЖБЫ</div><h1>Привет, <span id="welcome-name"></span>!</h1>
-          <p class="muted">Выбирай направление и подавай официально-несерьёзное заявление.</p></div>
-        <div class="stat-card"><strong id="user-count">—</strong><span>участников</span></div>
+        <div>
+          <div class="eyebrow">ФОРУМ ФОТОСЛУЖБЫ</div>
+          <h1>Привет, <span id="welcome-name"></span>!</h1>
+          <p class="muted">Выбирай направление и подавай официально-несерьёзное заявление.</p>
+        </div>
+        <div class="stat-card">
+          <strong id="user-count">—</strong>
+          <span>участников</span>
+        </div>
       </div>
-      <div class="notice glass-panel"><span class="notice-icon">✦</span><div><b>Добро пожаловать в фотослужбу Твери</b><p>Здесь можно подать заявление, посмотреть ответы директора и следить за новостями набора.</p></div></div>
 
-      <div class="section-heading"><div><div class="eyebrow">ОТКРЫТЫЕ ВАКАНСИИ</div><h2>Выбери должность</h2></div></div>
+      <div class="notice glass-panel">
+        <span class="notice-icon">✦</span>
+        <div>
+          <b>Добро пожаловать в фотослужбу Твери</b>
+          <p>Здесь можно подать заявление, посмотреть ответы директора и следить за новостями набора.</p>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">ОТКРЫТЫЕ ВАКАНСИИ</div><h2>Выбери должность</h2></div>
+      </div>
+
       <div class="job-grid">
         <article class="job-card glass-panel">
           <img src="assets/fotograf.jpg" alt="Набор фотографов" onerror="this.src='assets/placeholder.svg'">
-          <div class="job-content"><span class="tag">НАПРАВЛЕНИЕ 01</span><h3>Фотограф</h3><p>Лови моменты, снимай город и создавай кадры, которые хочется пересматривать.</p><button class="primary-btn apply-btn" data-role="photographer">Подать заявление <span>→</span></button></div>
+          <div class="job-content">
+            <span class="tag">НАПРАВЛЕНИЕ 01</span>
+            <h3>Фотограф</h3>
+            <p>Лови моменты, снимай город и создавай кадры, которые хочется пересматривать.</p>
+            <button class="primary-btn apply-btn" data-role="photographer">Подать заявление <span>→</span></button>
+          </div>
         </article>
+
         <article class="job-card glass-panel">
           <img src="assets/fotoredaktor.jpg" alt="Набор фоторедакторов" onerror="this.src='assets/placeholder.svg'">
-          <div class="job-content"><span class="tag">НАПРАВЛЕНИЕ 02</span><h3>Фоторедактор</h3><p>Работай со слоями, цветом и композицией — превращай исходники в готовые работы.</p><button class="primary-btn apply-btn" data-role="editor">Подать заявление <span>→</span></button></div>
+          <div class="job-content">
+            <span class="tag">НАПРАВЛЕНИЕ 02</span>
+            <h3>Фоторедактор</h3>
+            <p>Работай со слоями, цветом и композицией — превращай исходники в готовые работы.</p>
+            <button class="primary-btn apply-btn" data-role="editor">Подать заявление <span>→</span></button>
+          </div>
         </article>
       </div>
 
-      <div class="section-heading"><div><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h2>Мои заявления</h2></div><button id="refresh-user" class="ghost-btn">Обновить ↻</button></div>
-      <div id="my-applications" class="application-list"><div class="empty-state">Пока заявлений нет.</div></div>
+      <div class="section-heading">
+        <div><div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div><h2>Мои заявления</h2></div>
+        <button id="refresh-user" class="ghost-btn">Обновить ↻</button>
+      </div>
+
+      <div id="my-applications" class="application-list">
+        <div class="empty-state">Пока заявлений нет.</div>
+      </div>
     </section>
 
+    <!-- Бланк заявления -->
     <section id="application-screen" class="hidden">
       <button id="back-forum" class="text-btn">← Вернуться на форум</button>
-      <div class="application-heading"><div class="eyebrow">ФОРМА ОБРАЩЕНИЯ · ТВЕРЬ</div><h1 id="application-title">Заявление</h1><p class="muted">Заполни бланк и поставь подпись пальцем или мышью.</p></div>
+
+      <div class="application-heading">
+        <div class="eyebrow">ФОРМА ОБРАЩЕНИЯ · ТВЕРЬ</div>
+        <h1 id="application-title">Заявление</h1>
+        <p class="muted">Заполни бланк и поставь подпись пальцем или мышью.</p>
+      </div>
+
       <div class="paper-wrap">
         <article class="paper">
-          <div class="paper-top"><div class="paper-logo">ТФ</div><div><b>ФОТОСЛУЖБА ГОРОДА ТВЕРИ</b><small>Управление городского визуального контента</small></div><span class="paper-stamp">ОФИЦИАЛЬНО</span></div>
-          <div class="paper-recipient">Директору фотослужбы города Твери<br><b>Ибришиму Вячеславу Андреевичу</b></div>
-          <h2>ЗАЯВЛЕНИЕ</h2>
-          <p class="paper-text">Я, <input id="app-fullname" class="inline-field" placeholder="Фамилия Имя Отчество" maxlength="100">, прошу принять меня на должность <b id="paper-role">фотографа</b> в фотослужбу города Твери.</p>
-          <p class="paper-text">Обязуюсь ответственно относиться к поручениям, соблюдать творческую дисциплину, уважать коллег и создавать качественный визуальный контент на благо города.</p>
-          <p class="paper-text">С правилами фотослужбы ознакомлен(а), с условиями шуточного набора согласен(на).</p>
-          <div class="signature-grid">
-            <div class="signature-block"><span class="sig-label">Директор</span><div class="director-sign">И. В. Андреевич</div><div class="sig-line"></div><small>Ибришим Вячеслав Андреевич</small></div>
-            <div class="signature-block"><span class="sig-label">Личная подпись заявителя</span><canvas id="signature-pad" width="520" height="160"></canvas><div class="sig-line"></div><div class="signature-tools"><small>Подпись заявителя</small><div><button id="undo-sign" type="button" class="mini-btn">↶ Отменить</button><button id="clear-sign" type="button" class="mini-btn">Очистить</button></div></div></div>
+          <div class="paper-top">
+            <div class="paper-logo">ТФ</div>
+            <div><b>ФОТОСЛУЖБА ГОРОДА ТВЕРИ</b><small>Управление городского визуального контента</small></div>
+            <span class="paper-stamp">ОФИЦИАЛЬНО</span>
           </div>
-          <div class="paper-footer"><span>г. Тверь</span><span>Дата: <b id="today-date"></b></span></div>
+
+          <div class="paper-recipient">
+            Директору фотослужбы города Твери<br>
+            <b>Ибришиму Вячеславу Андреевичу</b>
+          </div>
+
+          <h2>ЗАЯВЛЕНИЕ</h2>
+
+          <p class="paper-text">
+            Я, <input id="app-fullname" class="inline-field" placeholder="Фамилия Имя Отчество" maxlength="100">,
+            прошу принять меня на должность <b id="paper-role">фотографа</b> в фотослужбу города Твери.
+          </p>
+
+          <p class="paper-text">Обязуюсь ответственно относиться к поручениям, соблюдать творческую дисциплину, уважать коллег и создавать качественный визуальный контент на благо города.</p>
+
+          <p class="paper-text">С правилами фотослужбы ознакомлен(а), с условиями шуточного набора согласен(на).</p>
+
+          <div class="signature-grid">
+            <div class="signature-block">
+              <span class="sig-label">Директор</span>
+              <div class="director-sign">И. В. Андреевич</div>
+              <div class="sig-line"></div>
+              <small>Ибришим Вячеслав Андреевич</small>
+            </div>
+
+            <div class="signature-block">
+              <span class="sig-label">Личная подпись заявителя</span>
+              <canvas id="signature-pad" width="520" height="160"></canvas>
+              <div class="sig-line"></div>
+              <div class="signature-tools">
+                <small>Подпись заявителя</small>
+                <div>
+                  <button id="undo-sign" type="button" class="mini-btn">↶ Отменить</button>
+                  <button id="clear-sign" type="button" class="mini-btn">Очистить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="paper-footer">
+            <span>г. Тверь</span>
+            <span>Дата: <b id="today-date"></b></span>
+          </div>
         </article>
       </div>
-      <div class="submit-row"><p class="hint">Проверь ФИО и подпись перед отправкой. Заявление увидит директор фотослужбы.</p><button id="send-application" class="primary-btn">Отправить заявление <span>→</span></button></div>
+
+      <div class="submit-row">
+        <p class="hint">Проверь ФИО и подпись перед отправкой. Заявление увидит директор фотослужбы.</p>
+        <button id="send-application" class="primary-btn">Отправить заявление <span>→</span></button>
+      </div>
     </section>
 
+    <!-- Панель директора -->
     <section id="admin-screen" class="hidden">
-      <div class="welcome-row"><div><div class="eyebrow">ЗАКРЫТЫЙ РАЗДЕЛ</div><h1>Панель директора</h1><p class="muted">Управление участниками и входящими заявлениями.</p></div><div class="stat-card"><strong id="admin-user-count">—</strong><span>пользователей</span></div></div>
-      <div class="admin-tabs"><button class="tab-btn active" data-tab="applications">Заявления</button><button class="tab-btn" data-tab="users">Пользователи</button></div>
-      <div id="admin-applications"><div class="empty-state">Загрузка заявлений…</div></div>
-      <div id="admin-users" class="hidden"><div class="empty-state">Загрузка пользователей…</div></div>
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">ЗАКРЫТЫЙ РАЗДЕЛ</div>
+          <h1>Панель директора</h1>
+          <p class="muted">Управление участниками и входящими заявлениями.</p>
+        </div>
+        <div class="stat-card">
+          <strong id="admin-user-count">—</strong>
+          <span>пользователей</span>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="applications">Заявления</button>
+        <button class="tab-btn" data-tab="users">Пользователи</button>
+      </div>
+
+      <div id="admin-applications">
+        <div class="empty-state">Загрузка заявлений…</div>
+      </div>
+
+      <div id="admin-users" class="hidden">
+        <div class="empty-state">Загрузка пользователей…</div>
+      </div>
     </section>
+
   </main>
 
   <div id="toast" class="toast" role="status"></div>
