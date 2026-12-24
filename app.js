@@ -37,7 +37,7 @@ function renderRoleWorkspace(){
  };
  const c=copy[r]||copy.member;
  host.innerHTML=`<div><span class="kicker">${roleLabel(r).toUpperCase()} / PERSONAL WORKSPACE</span><h3>${c[0]}</h3><p>${c[1]}</p></div><button class="primary-btn" data-workspace-jump="${c[3]}">${c[2]} ↗</button>`;
- host.querySelector("button").onclick=()=>{if(r==="photographer"||r==="editor"){showView("gallery");$("photo-file").focus()}else showView("home")};
+ host.querySelector("button").onclick=()=>{if(r==="photographer"||r==="editor"){showView("gallery");$("photo-file").focus()}else $("directions").scrollIntoView({behavior:"smooth"})};
 }
 async function loadIdentity(){
  const [{data:adminRow,error:ae},{data:modRow,error:me},{data:p,error:pe},{data:roleRow,error:re}]=await Promise.all([
@@ -52,8 +52,9 @@ async function loadIdentity(){
  const studio_role=adminRow?"director":(roleRow?.role||(modRow?"moderator":"member"));
  profile={...next,studio_role,is_admin:!!adminRow,is_moderator:["director","administrator","moderator"].includes(studio_role)};
  signedInUI();
+ $("welcome-name").textContent=profile.name;
  if(isStaff()){showScreen("admin-screen");await loadAdmin();}
- else{showScreen("app-screen");$("welcome-name").textContent=profile.name;showView("home");await loadUserData();}
+ else{showScreen("app-screen");showView("home");await loadUserData();}
 }
 async function init(){if(localStorage.getItem("studio-theme")==="light")document.body.classList.add("light");$("theme-toggle").onclick=()=>{document.body.classList.toggle("light");localStorage.setItem("studio-theme",document.body.classList.contains("light")?"light":"dark")};db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session?.user){user=data.session.user;try{await loadIdentity()}catch(e){console.error(e);toast("Не удалось загрузить профиль: "+e.message);}}else showScreen("register-screen");db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_OUT"){user=null;profile=null;showScreen("register-screen")} });}
 async function login(email,password){const {data,error}=await db.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;user=data.user;await loadIdentity()}
@@ -151,4 +152,4 @@ $("news-form").onsubmit=async e=>{e.preventDefault();const b=e.submitter,title=$
 async function loadAdminNews(){const host=$("admin-news-list");const {data,error}=await db.from("studio_posts").select("id,title,created_at").order("created_at",{ascending:false});if(error){host.innerHTML=`<div class="empty-state">${esc(error.message)}</div>`;return}host.innerHTML=(data||[]).map(p=>`<div class="user-item"><b>${esc(p.title)}</b><span>${dateText(p.created_at)}</span><button class="soft-btn delete-news" data-id="${p.id}">Удалить</button></div>`).join("")||'<div class="empty-state">Публикаций пока нет.</div>';host.querySelectorAll(".delete-news").forEach(b=>b.onclick=async()=>{if(!confirm("Удалить публикацию?"))return;const {error}=await db.from("studio_posts").delete().eq("id",b.dataset.id);if(error)toast(error.message);else{await audit("Удалена публикация",b.dataset.id);loadAdminNews()}})}
 async function audit(action,details=""){const {error}=await db.from("admin_audit").insert({admin_id:user.id,action,details:String(details)});if(error)console.warn("audit",error.message)}
 async function loadAudit(){const host=$("admin-audit");const {data,error}=await db.from("admin_audit").select("action,details,created_at").order("created_at",{ascending:false}).limit(100);if(error){host.innerHTML=`<div class="empty-state">${esc(error.message)}</div>`;return}host.innerHTML=data?.length?data.map(x=>`<article class="user-item"><div><b>${esc(x.action)}</b><p>${esc(x.details||"")}</p></div><small>${dateText(x.created_at)}</small></article>`).join(""):'<div class="empty-state">Журнал пока пуст.</div>'}
-init().catch(e=>{console.error(e);showScreen("register-screen");toast(e.message||"Ошибка запуска")});
+window.startApp=()=>init().catch(e=>{console.error(e);showScreen("register-screen");toast(e.message||"Ошибка запуска")});

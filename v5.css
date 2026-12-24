@@ -1,0 +1,24 @@
+/* Жидкое стекло */
+body[data-fx=liquid] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card,.admin-item,.user-item,.application-item){background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(140,170,255,.09));border:1px solid rgba(255,255,255,.2);box-shadow:inset 1px 1px 1px rgba(255,255,255,.35),inset -1px -1px 1px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.28);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%)}
+body.light[data-fx=liquid] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card,.admin-item,.user-item,.application-item){background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.4));border-color:#fff}
+body[data-fx=liquid] .aurora{opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-90px,70px) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none!important}}
+body[data-fx=liquid] :is(button,.pick){border-radius:99px}
+/* Простой режим */
+body[data-fx=lite]{background:#111318}body.light[data-fx=lite]{background:#f4f5f7}
+body[data-fx=lite] *,body[data-fx=lite] *:before,body[data-fx=lite] *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+body[data-fx=lite] :is(.aurora,.grain,.art-orbit,.hero-visual),body[data-fx=lite]:before{display:none}
+body[data-fx=lite] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card){background:#1a1d24;border-radius:12px}
+body.light[data-fx=lite] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card){background:#fff}
+body[data-fx=lite] .glass-card:before{display:none}
+/* Новые блоки */
+.pad{padding:20px}#battle-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.winner{padding:20px;margin-bottom:18px}
+.strip-wrap{position:relative}.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.strip img{flex:0 0 100%;width:100%;height:280px;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}.count{position:absolute;right:10px;top:10px;background:#000a;color:#fff;border-radius:99px;padding:5px 10px;font-size:10px;pointer-events:none}
+.who{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline}.team-card{cursor:pointer}
+.entries,.folio{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}.entries figure{margin:0;display:grid;gap:6px;align-content:start;font-size:12px}.entries img,.folio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in}
+.pick{display:inline-block;cursor:pointer}
+.member{position:fixed;inset:0;z-index:50;background:#0009;display:grid;place-items:center;padding:12px}.member-box{width:min(720px,100%);max-height:90vh;overflow:auto!important;padding:18px;text-align:center}.member .close{position:absolute;right:26px;top:26px;z-index:2;background:#000a;color:#fff}.cover{height:160px;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,var(--accent),#1b2440)}.cover img{width:100%;height:100%;object-fit:cover}.member .avatar{margin:-38px auto 8px;position:relative;border:3px solid var(--accent)}
+.photo-lightbox{z-index:60}
+@media(max-width:760px){.gallery-grid,.news-grid,.role-grid,.upload-panel,.upload-panel form,.message-layout,.profile-layout,.admin-message-layout{grid-template-columns:1fr}.upload-panel form>button{grid-column:auto}.team-grid{grid-template-columns:1fr 1fr}.top-actions .user-chip,.brand-copy small{display:none}.hero-visual{opacity:.25}}
+[hidden]{display:none!important}
