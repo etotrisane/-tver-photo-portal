@@ -1,24 +1,24 @@
-/* Жидкое стекло */
-body[data-fx=liquid] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card,.admin-item,.user-item,.application-item){background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(140,170,255,.09));border:1px solid rgba(255,255,255,.2);box-shadow:inset 1px 1px 1px rgba(255,255,255,.35),inset -1px -1px 1px rgba(255,255,255,.1),0 18px 50px rgba(0,0,0,.28);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%)}
-body.light[data-fx=liquid] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card,.admin-item,.user-item,.application-item){background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.4));border-color:#fff}
-body[data-fx=liquid] .aurora{opacity:.55;animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(-90px,70px) scale(1.25)}}
-@media(prefers-reduced-motion:reduce){.aurora{animation:none!important}}
-body[data-fx=liquid] :is(button,.pick){border-radius:99px}
-/* Простой режим */
-body[data-fx=lite]{background:#111318}body.light[data-fx=lite]{background:#f4f5f7}
-body[data-fx=lite] *,body[data-fx=lite] *:before,body[data-fx=lite] *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
-body[data-fx=lite] :is(.aurora,.grain,.art-orbit,.hero-visual),body[data-fx=lite]:before{display:none}
-body[data-fx=lite] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card){background:#1a1d24;border-radius:12px}
-body.light[data-fx=lite] :is(.glass,.glass-card,.photo-card,.news-card,.team-card,.role-card){background:#fff}
-body[data-fx=lite] .glass-card:before{display:none}
-/* Новые блоки */
-.pad{padding:20px}#battle-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.winner{padding:20px;margin-bottom:18px}
-.strip-wrap{position:relative}.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.strip img{flex:0 0 100%;width:100%;height:280px;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}.count{position:absolute;right:10px;top:10px;background:#000a;color:#fff;border-radius:99px;padding:5px 10px;font-size:10px;pointer-events:none}
-.who{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline}.team-card{cursor:pointer}
-.entries,.folio{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}.entries figure{margin:0;display:grid;gap:6px;align-content:start;font-size:12px}.entries img,.folio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;cursor:zoom-in}
-.pick{display:inline-block;cursor:pointer}
-.member{position:fixed;inset:0;z-index:50;background:#0009;display:grid;place-items:center;padding:12px}.member-box{width:min(720px,100%);max-height:90vh;overflow:auto!important;padding:18px;text-align:center}.member .close{position:absolute;right:26px;top:26px;z-index:2;background:#000a;color:#fff}.cover{height:160px;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,var(--accent),#1b2440)}.cover img{width:100%;height:100%;object-fit:cover}.member .avatar{margin:-38px auto 8px;position:relative;border:3px solid var(--accent)}
-.photo-lightbox{z-index:60}
-@media(max-width:760px){.gallery-grid,.news-grid,.role-grid,.upload-panel,.upload-panel form,.message-layout,.profile-layout,.admin-message-layout{grid-template-columns:1fr}.upload-panel form>button{grid-column:auto}.team-grid{grid-template-columns:1fr 1fr}.top-actions .user-chip,.brand-copy small{display:none}.hero-visual{opacity:.25}}
-[hidden]{display:none!important}
+/* Галереи, битва, профили участников */
+.pad,.winner{padding:18px}.winner{margin-top:14px}#battle-form{display:grid;gap:10px;margin-bottom:14px}
+.strip-wrap{position:relative}.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px 24px 0 0}.strip img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.count{position:absolute;right:10px;top:10px;padding:5px 11px;border-radius:99px;background:#0009;color:#fff;font-size:11px;pointer-events:none}
+.who{border:0;background:none;padding:0;color:var(--blue);font-weight:600}
+.entries,.folio{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.entries figure{margin:0;display:grid;gap:6px;align-content:start}.entries img,.folio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;cursor:zoom-in}
+.pick{display:inline-flex;cursor:pointer}
+.member{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;padding:10px;background:#05061aaa}.member-box{width:min(720px,100%);max-height:90vh;overflow:auto;padding:14px;text-align:center;background-color:var(--bg)}
+.member .close{position:absolute;z-index:2;right:24px;top:24px;background:#0008;color:#fff}.cover{height:150px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--accent),#27306a)}.cover img{width:100%;height:100%;object-fit:cover}.member .avatar{position:relative;margin-top:-40px;border:3px solid var(--accent)}
+#user-chip{display:none}body[data-screen=admin-screen] #to-admin{display:none}
+/* макет */
+.topbar{border-radius:26px}.profile-pill{display:flex;align-items:center;gap:6px;height:42px;padding:0 12px;border-radius:15px;border:1px solid var(--line);background:var(--glass)}
+.auth-card{margin-top:2vh;padding:28px 18px;border-radius:34px}.auth-card h1{font-size:clamp(27px,8vw,36px)}
+.field{position:relative;display:block}.field svg{position:absolute;left:18px;top:14px;color:var(--muted);pointer-events:none}.field input{padding-left:54px;min-height:52px}
+.or{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px}.or:before,.or:after{content:"";height:1px;flex:1;background:var(--line)}.auth-card h3{margin:0;font-size:17px}
+.auth-card .primary-btn{min-height:56px;border-radius:20px}
+.hero{position:relative;margin:-92px calc(50% - 50vw) 0;padding:130px max(24px,calc(50vw - 370px)) 28px;border:0;border-radius:0;box-shadow:none;color:#fff;text-shadow:0 2px 14px #0009;background:linear-gradient(90deg,#10143acc,#10143a33),linear-gradient(transparent 60%,var(--bg)),url(assets/hero-studio.jpg) center/cover,linear-gradient(140deg,#3d55a8,#2a1c55)}
+.hero h1{font-size:54px;color:#d7d3ff}.hero p{font-size:18px}
+.stat{-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);background:#8c96ff2e;color:#fff}.stat small{color:#dfe2ff}.stat svg{width:42px;height:42px}
+.welcome{display:flex;align-items:center;gap:16px;width:100%;margin-top:10px;padding:20px 16px;text-align:left;border-radius:26px}.welcome>svg{width:40px;height:40px;color:#ffd98a;filter:drop-shadow(0 0 8px #ffc85a)}.welcome span{flex:1}.welcome b,.welcome small{display:block}.welcome i{font:30px/1 system-ui;font-style:normal}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.quick button{display:grid;justify-items:center;gap:5px;padding:12px 0;font-size:11px;border-radius:20px}
+.main-nav{grid-template-columns:repeat(4,1fr);border-radius:30px}.main-nav .nav-btn{padding:13px 0;border-radius:24px}.main-nav svg{width:26px;height:26px}.nav-btn.active{color:var(--blue)}
+.vacancy{height:250px}.vacancy i{top:auto;bottom:14px}.vacancy-text{right:52px}.vacancy b{font-size:clamp(14px,3.9vw,21px)}
+.hero{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}

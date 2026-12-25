@@ -121,11 +121,15 @@ $("battle-form").onsubmit=e=>{e.preventDefault();const form=e.target;busy(e.subm
 const oldView=showView;
 showView=function(name){if(name==="admin"){showScreen("admin-screen");loadAdmin();return}oldView(name);if(name==="battle")loadBattles();if(name==="home")loadWinner()};
 $("to-studio").onclick=()=>{showScreen("app-screen");showView("home");loadUserData()};
-document.querySelector('[data-scroll="directions"]').onclick=()=>{showView("home");$("directions").scrollIntoView({behavior:"smooth"})};
 
-// Режим дизайна: liquid (стекло) или lite (простой)
-function setFx(m){document.body.dataset.fx=m;$("fx-toggle").textContent=m==="lite"?"Простой":"Стекло";try{localStorage.setItem("studio-fx",m)}catch{}}
-let fx;try{fx=localStorage.getItem("studio-fx")}catch{}
-setFx(fx||((navigator.deviceMemory||8)<=4?"lite":"liquid"));
-$("fx-toggle").onclick=()=>setFx(document.body.dataset.fx==="lite"?"liquid":"lite");
+// Кнопки шапки и вкладки входа
+$("to-admin").onclick=()=>showView("admin");
+$("logout-btn").onclick=async()=>{await db.auth.signOut();location.reload()};
+document.querySelectorAll("[data-auth]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-auth]").forEach(x=>x.classList.toggle("active",x===b));$(b.dataset.auth).querySelector("input").focus()});
+$("to-profile").onclick=()=>{showScreen("app-screen");showView("profile")};
+$("nav-apps").onclick=()=>{showView("home");$("my-applications").previousElementSibling.scrollIntoView({behavior:"smooth"})};
+const oldSigned=signedInUI;
+signedInUI=function(){oldSigned();$("to-profile").classList.remove("hidden")};
+const oldScreen=showScreen;
+showScreen=function(id){oldScreen(id);document.body.dataset.screen=id};
 startApp();
